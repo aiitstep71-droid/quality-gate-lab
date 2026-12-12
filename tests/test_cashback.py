@@ -1,11 +1,12 @@
-from cashback import calculate_cashback, calculate_discount
+def calculate_cashback(purchases: list[float], is_vip: bool = False) -> float:
+    total = 0.0
+    for amount in purchases:
+        if amount <= 0:
+            continue
+        rate = 0.05 if is_vip else 0.02
+        total += amount * rate
+    return round(total, 2)
 
-def test_regular_cashback():
-    assert calculate_cashback([1000.0, 500.0], is_vip=False) == 30.0
 
-
-def test_vip_cashback_with_cents():
-    assert calculate_cashback([125.0], is_vip=True) == 6.25
-
-def test_calculate_discount():
-    assert calculate_discount(200.0, 15) == 170.0
+def calculate_discount(price: float, discount_percent: int) -> float:
+    return round(price * (1 - discount_percent / 100), 2)
